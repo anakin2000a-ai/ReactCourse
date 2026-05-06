@@ -4,6 +4,8 @@ import Myfunction from './Myfunction';
 import Header from './Header';
 import Post from './Post';
 import SideMenu from './SideMenu';
+const showCategories= true;
+
 function App() {
   return (
     <div className="App">
@@ -23,8 +25,9 @@ function App() {
             </div>
             {/*Side menu*/}
             <div style={{width:"30%" }}>
-              <SideMenu />
+              <AppSideMenu />
             </div>
+
           </div>
       </div>
       
@@ -34,5 +37,16 @@ function App() {
   );
 }
 
+function AppSideMenu(){
+  if(showCategories==true){
+    return(
+        <SideMenu />
+    )
+
+  }else{
+    return(<div></div>)
+  }
+
+}
 
 export default App;
