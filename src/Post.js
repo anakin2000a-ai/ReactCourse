@@ -1,11 +1,11 @@
-export default function Post(){
+export default function Post({postName="no name", bodyPost="no content"}){
     return(
         <div style={{
             padding:"10px",border:"solid teal 5px",  margin:"20px"
         }}>
-            <h1>Post Component</h1>
+            <h1>{postName}</h1>
             <hr />
-            <p>This is a post component.</p>
+            <p>{bodyPost}</p>
 
         </div>
     )

@@ -13,11 +13,13 @@ function App() {
           <div style={{display:"flex",width:"60%"}} >
             {/*Post menu*/}
             <div style={{width:"70%" }}>
-              <Post />
-              <Post />
-              <Post />
-              <Post />
-              <Post />
+              <Post postName="firstPost" bodyPost="This is the content of the first post." />
+              <Post postName="secondPost" bodyPost="This is the content of the second post." />
+              <Post postName="thirdPost" bodyPost="This is the content of the third post." />
+              <Post postName="fourthPost" bodyPost="This is the content of the fourth post." />
+              <Post postName="fifthPost" bodyPost="This is the content of the fifth post." />
+              <Post  />
+              <Post  />
             </div>
             {/*Side menu*/}
             <div style={{width:"30%" }}>
