@@ -2,6 +2,7 @@ import './FormStyles.css';
 import Modal from './Modal';
 import { useState } from 'react';   
 export default function LoanForm(){
+    const [errorMessage, setErrorMessage] = useState(null);
      const [loanInputs, setLoanInputs] = useState({
         name: '',
         phone: '',
@@ -9,18 +10,33 @@ export default function LoanForm(){
         isEmployee: false,
         salary: '',
     });
+    const [showModal, setshowModal] = useState(false);
     const btnIsDisabled= loanInputs.name =="" || loanInputs.age==""||loanInputs.phone=="";
-    let btnClassed="";
+    // let btnClassed="";
     // if(btnIsDisabled){
     //     btnClassed="disabled";
     // }else{
     //     btnClassed="";
     // }
     function handleFormSubmit(event){
+        event.preventDefault();
+        setErrorMessage(null);
+        if(loanInputs.age<18 || loanInputs.age>100){
+            setErrorMessage("You must be at least 18 years old to apply for a loan.");
+        }else if(loanInputs.phone.length < 10){
+            setErrorMessage("Please enter a valid phone number.");
+        }
+        setshowModal(true);
         
     }
+    function handleDivClick(){
+        if(showModal){
+            setshowModal(false);
+        }
+    }
+    
     return(
-        <div className="flex" style={{  flexDirection:"column"}}>
+        <div onClick={handleDivClick}    className="flex" style={{  flexDirection:"column"}}>
             <form id='loan-form' style={{ flexDirection:'column' }}>
                 <h1>Loan Form</h1>
                 <hr></hr>
@@ -59,7 +75,7 @@ export default function LoanForm(){
 
 
             </form>
-        {/* <Modal /> */}
+        <Modal errorMessage={errorMessage} isVisible={showModal} />
         </div>
     );
 }
