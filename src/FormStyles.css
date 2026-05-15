@@ -57,3 +57,8 @@ hr{
     width: 80%;
 
 }
+
+.disabled{
+    background: gray !important;
+    cursor: not-allowed;
+}
