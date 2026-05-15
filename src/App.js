@@ -2,9 +2,10 @@ import './App.css';
 import LoanForm from './LoanForm';
 
 function App() {
+  const title="hello"
   return (
     <div className="App" style={{ marginTop:"250px" }}>
-      <LoanForm />
+      <LoanForm title={title} />
     </div>
   );
 }

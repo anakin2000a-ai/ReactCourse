@@ -1,7 +1,8 @@
 import './FormStyles.css';
 import Modal from './Modal';
-import { useState } from 'react';   
-export default function LoanForm(){
+import { Component, useState } from 'react';   
+import MyComponent from './MyComponent';
+export default function LoanForm({title}){
     const [errorMessage, setErrorMessage] = useState(null);
      const [loanInputs, setLoanInputs] = useState({
         name: '',
@@ -34,27 +35,43 @@ export default function LoanForm(){
             setshowModal(false);
         }
     }
+    function handlePhoneNumberInputChange(value){
+        setLoanInputs({...loanInputs, phone: value});
+    }
+    function handleAgeInputChange(value){
+        setLoanInputs({...loanInputs, age: value});
+    }
+    function handleNameInputChange(value){
+        setLoanInputs({...loanInputs, name: value});
+    }
     
     return(
-        <div onClick={handleDivClick}    className="flex" style={{  flexDirection:"column"}}>
+         <div onClick={handleDivClick}    className="flex" style={{  flexDirection:"column"}}>
+            <h1>{title}</h1>
             <form id='loan-form' style={{ flexDirection:'column' }}>
                 <h1>Loan Form</h1>
                 <hr></hr>
 
-                <label for="name">Name:</label><br></br>
+                <MyComponent inputName="phone" handleChange={handleNameInputChange} value={loanInputs.name} />    
+
+                {/* <label for="name">Name:</label><br></br>
                 <input value={loanInputs.name} onChange={(event) => {
                     setLoanInputs({...loanInputs, name: event.target.value});
-                }} ></input><br></br>
+                }} ></input><br></br> */}
 
-                 <label for="phone">Phone Number:</label><br></br>
+
+
+                <MyComponent inputName="phone" handleChange={handlePhoneNumberInputChange} value={loanInputs.phone} />    
+                 {/* <label for="phone">Phone Number:</label><br></br>
                 <input value={loanInputs.phone} onChange={(event) => {
                     setLoanInputs({...loanInputs, phone: event.target.value});
-                }} ></input><br></br>
+                }} ></input><br></br> */}
+                <MyComponent inputName="AGE" handleChange={handleAgeInputChange} value={loanInputs.age} />    
 
-                <label for="age">Age:</label><br></br>
+                {/* <label for="age">Age:</label><br></br>
                 <input value={loanInputs.age} onChange={(event) => {
                     setLoanInputs({...loanInputs, age: event.target.value});
-                }} ></input><br></br>
+                }} ></input><br></br> */}
 
                 <label style={{ marginTop:"5px" }} >Are You an employee?</label><br></br>
                 <input type="checkbox" checked={loanInputs.isEmployee} onChange={(event) => {
