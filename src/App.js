@@ -1,24 +1,12 @@
-import logo from './logo.svg';
 import './App.css';
- import { useState } from 'react';
- 
-function App() {
-  function handleCount(){ 
-    // setCount(count + 1);
-    // setCount(count + 1);
-      setCount((prevCount) => prevCount + 1);
-      setCount((prevCount) => prevCount + 1);
+import LoanForm from './LoanForm';
 
-  }
-  const [count, setCount] = useState(0);
-   return (
-   <div className="App" style={{paddingTop:"300px"}}>
-     {count}
-    <button onClick={handleCount}>click me </button>
-  
+function App() {
+  return (
+    <div className="App" style={{ marginTop:"250px" }}>
+      <LoanForm />
     </div>
   );
 }
-
 
 export default App;
