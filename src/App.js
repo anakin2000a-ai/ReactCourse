@@ -5,6 +5,7 @@ import './App.css';
  import PostsList from "./PostsList";
 import PostDetails from './PostDetails';
 import {postsContext} from "./contexts/postsContext";
+import NotFound from './NotFound';
 function App() {
   let postsData = [
     {id:1, title:"post 1", body:"this is post 1"},
@@ -34,6 +35,7 @@ function App() {
             <Route path="/posts" element={<PostsList/>} />
             <Route path="/" element={<Home/>} />
             <Route path="postDetails/:postId" element={<PostDetails/>} />
+            <Route path ="*" element={<NotFound/>} />
           </Routes>
       </div>
     </postsContext.Provider>

@@ -7,13 +7,25 @@ export default function PostDetails(){
     const post = posts.find((p)=>{
         return p.id == postId
     })
-     return(
+    if(post){
+        return(
         <>
+
             <h1>post details page</h1>
             <h1>{post.title}</h1>
             <p>{post.body}</p>
 
 
         </>
-    );
+
+         );
+
+    }else {
+        return(
+            <>
+                <h1>The post with id not exist</h1>
+            </>
+        )
+    }
+     
 }
