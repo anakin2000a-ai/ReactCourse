@@ -5,6 +5,9 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { green, purple } from '@mui/material/colors';
 import GridTest from './GridTest'
+import Accordion from './Accordion'
+import Container from '@mui/material/Container';
+
  const theme = createTheme({
     palette: {
       primary: {
@@ -39,7 +42,12 @@ function App() {
       <div className="App" style={{ fontSize: "30px", marginTop:"50px" }}>
         {/* <Materia/>
         <LetterAvatars/> */}
-        <GridTest/>
+        <Container maxWidth="sm">
+
+
+        <Accordion/>
+        </Container>
+        {/* <GridTest/> */}
       </div>
     </ThemeProvider>
       
