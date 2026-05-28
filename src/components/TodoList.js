@@ -19,14 +19,35 @@ import Todo from './Todo';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 
+import {v4 as uuidv4} from 'uuid';
+
+const todos=[
+    {
+        id:uuidv4(),
+        title:"عنوان 1",
+        details: "تفصيل 1",
+        isCompleted:false
+    },
+    {
+        id:uuidv4(),
+        title:"عنوان 2",
+        details: "تفصيل 2",
+        isCompleted:false
+    },
+]
+
 export default function TodoList() {
     const [alignment, setAlignment] = React.useState('left');
 
     const handleAlignment = (event, newAlignment) => {
         setAlignment(newAlignment);
     };
+    const todosJsk= todos.map((t)=>{
+        return <Todo key={t.id} title={t.title} details={t.details} />
+    })
 
     return (
+    
         <>
             <CssBaseline />
             <h1 style={{fontFamily:"A",fontWeight: "100"}}>hello</h1>
@@ -59,7 +80,7 @@ export default function TodoList() {
                             </ToggleButton>
 
                         </ToggleButtonGroup>
-                        <Todo />
+                        {todosJsk}
                          <Grid sx={{paddingTop:"10px"}} container spacing={1}>
                             <Grid  size={8}  >
                                 <TextField style={{width:"100%",height:"100%"}} id="outlined-basic" label="عنوان المهمة" variant="outlined" />

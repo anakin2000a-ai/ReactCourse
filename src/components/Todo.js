@@ -14,6 +14,7 @@ import Grid from '@mui/material/Grid';
 import IconButton from '@mui/material/IconButton';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
+
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: '#fff',
   ...theme.typography.body2,
@@ -24,7 +25,12 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: '#1A2027',
   }),
 }));
- export default function Todo(){
+
+
+
+
+ export default function Todo({title,details}){
+  
     return(
         <>
             <Card className="todoCard" sx={{ minWidth: 275 ,background:"#283593",marginTop:5}}>
@@ -33,10 +39,10 @@ const Item = styled(Paper)(({ theme }) => ({
                             <Grid size={8}  >
                             
                                 <Typography variant="h5" sx={{textAlign:"right",color:"white"}}>
-                                  المهمة الاولى
-                                 </Typography>
+                                    {title}
+                                </Typography>
                                 <Typography variant="h6"sx={{textAlign:"right",color:"white"}}>
-                                    التفاصيل
+                                    {details}
                                 </Typography>
                        
                             </Grid>
