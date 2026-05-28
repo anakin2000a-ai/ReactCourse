@@ -16,6 +16,8 @@ import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import Todo from './Todo';
+import Grid from '@mui/material/Grid';
+import TextField from '@mui/material/TextField';
 
 export default function TodoList() {
     const [alignment, setAlignment] = React.useState('left');
@@ -58,6 +60,18 @@ export default function TodoList() {
 
                         </ToggleButtonGroup>
                         <Todo />
+                         <Grid sx={{paddingTop:"10px"}} container spacing={1}>
+                            <Grid  size={8}  >
+                                <TextField style={{width:"100%",height:"100%"}} id="outlined-basic" label="عنوان المهمة" variant="outlined" />
+
+                            </Grid>
+                            <Grid  size={4}  >
+                                <Button style={{width:"100%",height:"100%"}} variant="contained">اضافة</Button>
+                            </Grid>
+                           
+                           
+                        </Grid>
+                        
 
                     </CardContent>
 
