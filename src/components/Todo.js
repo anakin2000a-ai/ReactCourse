@@ -35,6 +35,7 @@ export default function Todo({ todo }) {
     });
 
     setTodos(updatedTodos);
+    localStorage.setItem('todos', JSON.stringify(updatedTodos));
   }
 
   function handleDeleteClick() {
@@ -58,6 +59,8 @@ export default function Todo({ todo }) {
     });
 
     setTodos(updatedTodos);
+    localStorage.setItem('todos', JSON.stringify(updatedTodos));
+
     setShowDeleteDialog(false);
   }
   function handleUpdateConfirm() {
@@ -68,6 +71,8 @@ export default function Todo({ todo }) {
         return t;
     });
     setTodos(updatedTodos);
+    localStorage.setItem('todos', JSON.stringify(updatedTodos));
+
     setShowUpdateDialog(false);
   }
 

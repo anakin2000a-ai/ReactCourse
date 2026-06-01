@@ -13,7 +13,7 @@ import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 
 import { v4 as uuidv4 } from 'uuid';
-import { useState, useContext } from 'react';
+import { useState, useContext,useEffect } from 'react';
 import { TodosContext } from '../contexts/todosContext';
 
 export default function TodoList() {
@@ -30,6 +30,11 @@ export default function TodoList() {
     return <Todo key={t.id} todo={t} />;
   });
 
+  useEffect(() => {
+    const storageTodos =JSON.parse( localStorage.getItem('todos'));
+    setTodos(storageTodos);
+
+  },[]);
   function handleAddClick() {
     if (titleInput.trim() === '') {
       return;
@@ -43,9 +48,9 @@ export default function TodoList() {
     };
 
     setTodos([...todos, newTodo]);
+    localStorage.setItem('todos', JSON.stringify([...todos, newTodo]));
     setTitleInput('');
   }
-
   return (
     <>
       <CssBaseline />
