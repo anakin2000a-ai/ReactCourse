@@ -145,8 +145,11 @@ export default function Todo({ todo }) {
 
         <DialogActions>
           <Button onClick={handleUpdateDialogClose} autoFocus>
-            إغلاق
+              إغلاق
           </Button>
+
+            {/* إغلاق
+          </Button> */}
 
           <Button onClick={handleUpdateConfirm} color="error">
            تحديث
