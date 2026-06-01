@@ -29,8 +29,10 @@ const Item = styled(Paper)(({ theme }) => ({
 
 
 
- export default function Todo({title,details}){
-  
+ export default function Todo({todo,handleCheck}){
+  function handleCheckClick(todoId){
+    handleCheck(todoId);
+  }
     return(
         <>
             <Card className="todoCard" sx={{ minWidth: 275 ,background:"#283593",marginTop:5}}>
@@ -39,15 +41,21 @@ const Item = styled(Paper)(({ theme }) => ({
                             <Grid size={8}  >
                             
                                 <Typography variant="h5" sx={{textAlign:"right",color:"white"}}>
-                                    {title}
+                                    {todo.title}
                                 </Typography>
                                 <Typography variant="h6"sx={{textAlign:"right",color:"white"}}>
-                                    {details}
+                                    {todo.details}
                                 </Typography>
                        
                             </Grid>
                             <Grid size={4} sx={{display:"flex", justifyContent:"space-around", alignItems:"center"}}  >
-                                <IconButton className="iconButton" aria-label="delete" style={{color:"#8bc34a",background:"white",border:"solid #8bc34a 3px"}}>
+                                <IconButton className="iconButton" aria-label="delete" style={{
+                                color:todo.isCompleted ? "white" : "#8bc34a",
+                                background:todo.isCompleted ? "#8bc34a" : "white",border:"solid #8bc34a 3px"}}
+                                onClick={()=>{
+                                        handleCheckClick(todo.id)
+                                } } 
+                                >
                                      <CheckBoxIcon />
                                 </IconButton>
                                 <IconButton className="iconButton" aria-label="delete" style={{color:"#1769aa",background:"white",border:"solid #1769aa 3px"}}>
