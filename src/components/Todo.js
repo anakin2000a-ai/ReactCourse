@@ -10,6 +10,7 @@ import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined
 import { useContext, useState } from 'react';
 
 import { TodosContext } from '../contexts/todosContext';
+import TextField from '@mui/material/TextField';
 
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
@@ -20,9 +21,10 @@ import DialogTitle from '@mui/material/DialogTitle';
 
 export default function Todo({ todo }) {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [showupdateDialog, setShowUpdateDialog] = useState(false);
 
   const { todos, setTodos } = useContext(TodosContext);
-
+  const [updatedTodo,setUpdatedTodo] = useState({title:todo.title,details:todo.details});
   function handleCheckClick() {
     const updatedTodos = todos.map((t) => {
       if (t.id === todo.id) {
@@ -38,10 +40,17 @@ export default function Todo({ todo }) {
   function handleDeleteClick() {
     setShowDeleteDialog(true);
   }
+    function handleUpdateClick() {
+    setShowUpdateDialog(true);
+  }
 
-  function handleClose() {
+  function handleDeleteDialogClose() {
     setShowDeleteDialog(false);
   }
+    function handleUpdateDialogClose() {
+    setShowUpdateDialog(false);
+  }
+  
 
   function handleDeleteConfirm() {
     const updatedTodos = todos.filter((t) => {
@@ -51,12 +60,22 @@ export default function Todo({ todo }) {
     setTodos(updatedTodos);
     setShowDeleteDialog(false);
   }
+  function handleUpdateConfirm() {
+    const updatedTodos = todos.map((t) => {
+        if(t.id==todo.id){
+            return {...t,title:updatedTodo.title,details:updatedTodo.details}
+        }
+        return t;
+    });
+    setTodos(updatedTodos);
+    setShowUpdateDialog(false);
+  }
 
   return (
     <>
       <Dialog
         style={{ direction: 'rtl' }}
-        onClose={handleClose}
+        onClose={handleDeleteDialogClose}
         open={showDeleteDialog}
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
@@ -72,12 +91,60 @@ export default function Todo({ todo }) {
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={handleClose} autoFocus>
+          <Button onClick={handleDeleteDialogClose} autoFocus>
             إغلاق
           </Button>
 
           <Button onClick={handleDeleteConfirm} color="error">
             تأكيد الحذف
+          </Button>
+        </DialogActions>
+      </Dialog>
+       <Dialog
+        style={{ direction: 'rtl' }}
+        onClose={handleUpdateDialogClose}
+        open={showupdateDialog}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle id="alert-dialog-title">
+          هل أنت متأكد من تعديل هذه المهمة؟
+        </DialogTitle>
+
+        <DialogContent>
+          <TextField
+              autoFocus
+              required
+              margin="dense"
+              id="name"
+              name="email"
+              label="عنوان المهمة"
+               fullWidth
+              variant="standard"
+              value={updatedTodo.title}
+              onChange={(e)=>setUpdatedTodo({...updatedTodo,title:e.target.value})}
+            />
+              <TextField
+              autoFocus
+              required
+              margin="dense"
+              id="name"
+              name="email"
+              label=" التفاصيل"
+               fullWidth
+              variant="standard"
+                value={updatedTodo.details}
+                onChange={(e)=>setUpdatedTodo({...updatedTodo,details:e.target.value})}
+            />
+        </DialogContent>
+
+        <DialogActions>
+          <Button onClick={handleUpdateDialogClose} autoFocus>
+            إغلاق
+          </Button>
+
+          <Button onClick={handleUpdateConfirm} color="error">
+           تحديث
           </Button>
         </DialogActions>
       </Dialog>
@@ -137,6 +204,7 @@ export default function Todo({ todo }) {
               </IconButton>
 
               <IconButton
+                onClick={handleUpdateClick}
                 className="iconButton"
                 aria-label="edit"
                 style={{
@@ -205,7 +273,7 @@ export default function Todo({ todo }) {
 // function handleDeleteClick() {
 //   setShowDeleteDialog(true);  
 // }
-// function handleClose(){
+// function handleDeleteDialogClose(){
 //     setShowDeleteDialog(false);
 // }
 
@@ -215,14 +283,14 @@ export default function Todo({ todo }) {
 // //     setOpen(true);
 // //   };
 
-// //   const handleClose = () => {
+// //   const handleDeleteDialogClose = () => {
 // //     setOpen(false);
 // //   };
 //   return (
 //     <>
 //     <Dialog
 //         style={{ direction: 'rtl' }}
-//         onClose={() => handleClose}
+//         onClose={() => handleDeleteDialogClose}
 //         open={showDeleteDialog}
 //          aria-labelledby="alert-dialog-title"
 //         aria-describedby="alert-dialog-description"
@@ -237,7 +305,7 @@ export default function Todo({ todo }) {
 //          </DialogContentText>
 //         </DialogContent>
 //         <DialogActions>
-//           <Button onClick={handleClose} autoFocus>
+//           <Button onClick={handleDeleteDialogClose} autoFocus>
 //             اغلاق
 //           </Button>
 //           <Button>تأكيد الحذف</Button>
