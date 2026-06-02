@@ -13,7 +13,7 @@ import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 
 import { v4 as uuidv4 } from 'uuid';
-import { useState, useContext,useEffect } from 'react';
+import { useState, useContext,useEffect,useMemo } from 'react';
 import { TodosContext } from '../contexts/todosContext';
 
 export default function TodoList() {
@@ -24,12 +24,21 @@ export default function TodoList() {
    
   const [displayTodosType, setDisplayTodosType] = useState("all");
   //filter 
-  const completedTodos = todos.filter((t) => {
-    return t.isCompleted;
-  });
-  const notcompletedTodos = todos.filter((t) => {
-    return !t.isCompleted;
-  });
+  const completedTodos =useMemo(()=>{
+ 
+    return  todos.filter((t) => {
+          return t.isCompleted;
+        });
+  },[todos]);
+ 
+
+  const notcompletedTodos =  useMemo(()=>{
+      todos.filter((t) => {
+      console.log("helo2");
+      return !t.isCompleted;
+      });
+    },[todos]);
+
   let  todosToBeRendered = todos;  
   if (displayTodosType === "completed") {
     todosToBeRendered = completedTodos;
@@ -45,7 +54,7 @@ export default function TodoList() {
 });
 
   useEffect(() => {
-    const storageTodos =JSON.parse( localStorage.getItem('todos'));
+    const storageTodos =JSON.parse( localStorage.getItem('todos'))??[];
     setTodos(storageTodos);
 
   },[]);
