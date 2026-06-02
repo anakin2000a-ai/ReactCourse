@@ -8,6 +8,14 @@ import { v4 as uuidv4 } from 'uuid';
 const theme = createTheme({
   typography: {
     fontFamily: ['A'],
+  }, 
+  palette: {
+    primary: {
+      main: '#191b1f',
+    },
+    secondary: {
+      main: '#1a1f19',
+    },
   },
 });
 

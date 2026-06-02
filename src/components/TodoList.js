@@ -18,17 +18,31 @@ import { TodosContext } from '../contexts/todosContext';
 
 export default function TodoList() {
   const [titleInput, setTitleInput] = useState('');
-  const [alignment, setAlignment] = React.useState('left');
-
+ 
   const { todos, setTodos } = useContext(TodosContext);
 
-  const handleAlignment = (event, newAlignment) => {
-    setAlignment(newAlignment);
-  };
-
-  const todosJsk = todos.map((t) => {
-    return <Todo key={t.id} todo={t} />;
+   
+  const [displayTodosType, setDisplayTodosType] = useState("all");
+  //filter 
+  const completedTodos = todos.filter((t) => {
+    return t.isCompleted;
   });
+  const notcompletedTodos = todos.filter((t) => {
+    return !t.isCompleted;
+  });
+  let  todosToBeRendered = todos;  
+  if (displayTodosType === "completed") {
+    todosToBeRendered = completedTodos;
+  } else if (displayTodosType === "non-completed") {
+    todosToBeRendered = notcompletedTodos;
+  }else{
+    todosToBeRendered = todos;
+  }
+ 
+
+  const todosJsk = todosToBeRendered.map((t) => {
+  return <Todo key={t.id} todo={t} />;
+});
 
   useEffect(() => {
     const storageTodos =JSON.parse( localStorage.getItem('todos'));
@@ -39,6 +53,10 @@ export default function TodoList() {
     if (titleInput.trim() === '') {
       return;
     }
+
+
+   
+
 
     const newTodo = {
       id: uuidv4(),
@@ -51,12 +69,22 @@ export default function TodoList() {
     localStorage.setItem('todos', JSON.stringify([...todos, newTodo]));
     setTitleInput('');
   }
+  function changeDisplayTodosType(event) {
+    setDisplayTodosType(event.target.value);
+  }
   return (
     <>
+    
+    
       <CssBaseline />
 
       <Container maxWidth="sm">
-        <Card sx={{ minWidth: 275 }}>
+        <Card sx={{ minWidth: 275 }} style={{
+
+          maxHeight: '80vh',
+          marginTop: '50px',
+          overflowY: 'scroll',
+        }}>
           <CardContent>
             <Typography variant="h5">my tasks</Typography>
 
@@ -64,20 +92,21 @@ export default function TodoList() {
 
             <ToggleButtonGroup
               style={{ marginTop: '30px' }}
-              value={alignment}
+              value={displayTodosType}
               exclusive
-              onChange={handleAlignment}
+              onChange={changeDisplayTodosType}
               aria-label="text alignment"
+              color="primary" 
             >
-              <ToggleButton value="left" aria-label="all">
+              <ToggleButton value="all" aria-label="all">
                 الكل
               </ToggleButton>
-
-              <ToggleButton value="center" aria-label="completed">
+ 
+              <ToggleButton value="completed" aria-label="completed">
                 المنجز
               </ToggleButton>
 
-              <ToggleButton value="right" aria-label="not completed">
+              <ToggleButton value="non-completed" aria-label="non-completed">
                 غير المنجز
               </ToggleButton>
             </ToggleButtonGroup>
@@ -103,6 +132,7 @@ export default function TodoList() {
                   style={{ width: '100%', height: '100%' }}
                   variant="contained"
                   onClick={handleAddClick}
+                  deisabled={titleInput.length === 0}
                 >
                   اضافة
                 </Button>
