@@ -66,3 +66,16 @@
     transform: rotate(360deg);
   }
 }
+/* Ensure the view transition container takes full screen */
+::view-transition-image-group(root) {
+  isolation: auto;
+}
+
+/* Turn off default fading animations so they don't fight our circle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
+}
+

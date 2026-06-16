@@ -1,61 +1,100 @@
-import './App.css';
-import TodoList from './components/TodoList';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-import { TodosContext } from './contexts/todosContext';
-import { useState } from 'react';
-import { v4 as uuidv4 } from 'uuid';
+import logo from "./logo.svg";
+import "./App.css";
 
-const theme = createTheme({
-  typography: {
-    fontFamily: ['A'],
-  }, 
-  palette: {
-    primary: {
-      main: '#191b1f',
-    },
-    secondary: {
-      main: '#1a1f19',
-    },
-  },
-});
+import { useState, useReducer } from "react";
+
+import resultReducer from "./reducers/resultReducer";
 
 function App() {
-  const initialTodos = [
-    {
-      id: uuidv4(),
-      title: 'عنوان 1',
-      details: 'تفصيل 1',
-      isCompleted: false,
-    },
-    {
-      id: uuidv4(),
-      title: 'عنوان 2',
-      details: 'تفصيل 2',
-      isCompleted: false,
-    },
-  ];
+	const [firstNumberInput, setFirstNumberInput] = useState(null);
+	const [secondNumberInput, setSecondNumberInput] = useState(null);
+	const [result, setResult] = useState(null);
 
-  const [todos, setTodos] = useState(initialTodos);
+	const [result2, dispatch] = useReducer(resultReducer, 10);
 
-  return (
-    <ThemeProvider theme={theme}>
-      <div
-        className="App"
-        style={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          background: '#191b1f',
-          height: '100vh',
-          direction: 'rtl',
-        }}
-      >
-        <TodosContext.Provider value={{ todos, setTodos }}>
-          <TodoList />
-        </TodosContext.Provider>
-      </div>
-    </ThemeProvider>
-  );
+	// EVENT HANDLERS
+	function handleSumClick() {
+		dispatch({
+			type: "added",
+			payload: {
+				firstNumber: firstNumberInput,
+				secondNumber: secondNumberInput,
+			},
+		});
+	}
+
+	function handleSubClick() {
+		dispatch({
+			type: "subtracted",
+			payload: {
+				firstNumber: firstNumberInput,
+				secondNumber: secondNumberInput,
+			},
+		});
+	}
+
+	function handleMultClick() {
+		dispatch({
+			type: "multiplied",
+			payload: {
+				firstNumber: firstNumberInput,
+				secondNumber: secondNumberInput,
+			},
+		});
+	}
+
+	function handleDivClick() {
+		dispatch({
+			type: "divided",
+			payload: {
+				firstNumber: firstNumberInput,
+				secondNumber: secondNumberInput,
+			},
+		});
+	}
+
+	return (
+		<div className="App">
+			<div
+				style={{
+					height: "100vh",
+					display: "flex",
+					justifyContent: "center",
+					flexDirection: "column",
+					alignItems: "center",
+					background: "teal",
+				}}
+			>
+				{/* FIRST INPUT */}
+				<label>First Number</label>
+				<input
+					value={firstNumberInput}
+					onChange={(e) => setFirstNumberInput(e.target.value)}
+				/>
+
+				{/* SECOND INPUT */}
+				<label>Second Number</label>
+				<input
+					value={secondNumberInput}
+					onChange={(e) => setSecondNumberInput(e.target.value)}
+				/>
+
+				<button onClick={handleSumClick}>sum</button>
+
+				<button onClick={handleSubClick}>subtract</button>
+
+				<button onClick={handleMultClick}>multiply</button>
+
+				<button onClick={handleDivClick}>divide</button>
+
+				<hr />
+
+				<h2>{result}</h2>
+
+				<h2>{result2}</h2>
+			</div>
+		</div>
+	);
 }
 
 export default App;
