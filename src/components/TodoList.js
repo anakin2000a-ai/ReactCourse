@@ -32,12 +32,11 @@ export default function TodoList() {
   },[todos]);
  
 
-  const notcompletedTodos =  useMemo(()=>{
-      todos.filter((t) => {
-      console.log("helo2");
-      return !t.isCompleted;
-      });
-    },[todos]);
+ const notcompletedTodos = useMemo(() => {
+  return todos.filter((t) => {
+    return !t.isCompleted;
+  });
+}, [todos]);
 
   let  todosToBeRendered = todos;  
   if (displayTodosType === "completed") {
