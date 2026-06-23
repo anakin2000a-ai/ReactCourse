@@ -44,6 +44,9 @@
 
 
 }
+body{
+  background-color: #0052d0 !important;
+}
 
 @font-face {
   font-family: A;
